@@ -117,6 +117,19 @@ describe('header validation', () => {
     expectCode(() => readBlpInfo(paletteFile(2, new Uint8Array(4))), 'BAD_HEADER');
   });
 
+  it('reads odd alpha depths as 8 where the layout does not depend on them', () => {
+    const file = blp2({
+      colorEncoding: 3,
+      alphaBits: 0x88,
+      alphaType: 2,
+      width: 1,
+      height: 1,
+      mips: [new Uint8Array([1, 2, 3, 4])],
+    });
+    expect(readBlpInfo(file).alphaBits).toBe(8);
+    expect(Array.from(decodeBlp(file).mipmaps[0]!.data)).toEqual([3, 2, 1, 4]);
+  });
+
   it('rejects empty and oversized images', () => {
     expectCode(() => readBlpInfo(paletteFile(0, new Uint8Array(4), 0, 2)), 'BAD_HEADER');
     expectCode(() => readBlpInfo(paletteFile(0, new Uint8Array(4), 2, 0)), 'BAD_HEADER');

@@ -84,8 +84,16 @@ export function parseHeader(bytes: Uint8Array): BlpHeader {
     rawAlphaBits = u32(8);
     hasMips = u32(0x18) !== 0;
   }
-  if (!isAlphaBits(rawAlphaBits)) fail('BAD_HEADER', `Alpha bit depth ${rawAlphaBits} is invalid`);
-  const alphaBits = rawAlphaBits;
+  let alphaBits: AlphaBits;
+  if (isAlphaBits(rawAlphaBits)) {
+    alphaBits = rawAlphaBits;
+  } else if (encoding === 'palette') {
+    fail('BAD_HEADER', `Alpha bit depth ${rawAlphaBits} is invalid`);
+  } else {
+    // Only the palette layout depends on the depth; some client files store odd values
+    // (terrain/textures/SunGlare.blp: BGRA with 136).
+    alphaBits = 8;
+  }
 
   const width = u32(0x0c);
   const height = u32(0x10);
