@@ -50,6 +50,8 @@ const samples: [string, RgbaImage, EncodeOptions][] = [
   ['blp1-palette', opaque, { version: 1, encoding: 'palette' }],
   ['blp1-jpeg', opaque, { version: 1, encoding: 'jpeg' }],
   ['blp1-jpeg-alpha', transparent, { version: 1, encoding: 'jpeg' }],
+  ['blp0-palette', opaque, { version: 0, encoding: 'palette' }],
+  ['blp0-jpeg-alpha', transparent, { version: 0, encoding: 'jpeg' }],
 ];
 for (const [name, image, options] of samples) {
   // BLP0 keeps every mip level in an external .b00, .b01… file next to the .blp.

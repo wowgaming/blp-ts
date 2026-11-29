@@ -16,6 +16,11 @@ so you can compare formats or test another BLP reader against them.
 | `blp1-palette.blp`       | BLP1    | palette  | none                    |
 | `blp1-jpeg.blp`          | BLP1    | JPEG     | none                    |
 | `blp1-jpeg-alpha.blp`    | BLP1    | JPEG     | 8-bit                   |
+| `blp0-palette.blp`       | BLP0    | palette  | none                    |
+| `blp0-jpeg-alpha.blp`    | BLP0    | JPEG     | 8-bit                   |
+
+BLP0 keeps its mip levels outside the `.blp`, so each BLP0 sample also has one file per level,
+`.b00` (256×256) to `.b08` (1×1), with the same name.
 
 The sources are `azerothcore-logo.png` (opaque) and `azerothcore-logo-alpha.png` (the same logo
 with its dark background made transparent). Regenerate everything with:
