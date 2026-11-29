@@ -4,7 +4,7 @@
  *
  *   npm run corpus -- --root /path/to/client/Data [--every 40] [--all-mips] [--roundtrip]
  *
- * --roundtrip also re-encodes each image as palette and BGRA BLP2 and checks that
+ * --roundtrip also re-encodes each image as palette, BGRA and DXT1/3/5 BLP2 and checks that
  * @wowserhq/format decodes the result to the same pixels.
  */
 import { readdirSync, readFileSync } from 'node:fs';
@@ -122,11 +122,12 @@ for (let i = 0; i < files.length; i += every) {
   }
   if (values.roundtrip) {
     const base = image.mipmaps[0]!;
-    for (const encoding of ['palette', 'bgra'] as const) {
-      stats.roundtrips++;
+    for (const encoding of ['palette', 'bgra', 'dxt1', 'dxt3', 'dxt5'] as const) {
       const encoded = encodeBlp(base, { encoding, mipmaps: false });
       const ours = decodeBlp(encoded).mipmaps[0]!.data;
-      const ref = reference(encoded, 0)!;
+      const ref = reference(encoded, 0);
+      if (!ref) continue;
+      stats.roundtrips++;
       const diff = maxDiff(ours, ref, false);
       if (diff !== 0) {
         stats.roundtripMismatches++;

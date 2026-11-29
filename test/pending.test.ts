@@ -3,14 +3,10 @@ import { decodeBlp, encodeBlp, readBlpInfo } from '../src/index.js';
 import { blp1, blp2, jpegBlock, pattern } from './build.js';
 
 describe('not implemented yet', () => {
-  it('DXT and BLP JPEG encoding throw UNSUPPORTED', () => {
-    expect(() => encodeBlp(pattern(4, 4), { encoding: 'dxt1' })).toThrow(/not implemented/);
+  it('BLP JPEG encoding throws UNSUPPORTED', () => {
     expect(() => encodeBlp(pattern(4, 4), { version: 1, encoding: 'jpeg' })).toThrow(
       /not implemented/,
     );
-    expect(() => encodeBlp(pattern(4, 4))).toThrow(/dxt1 encoding/);
-    expect(() => encodeBlp(pattern(4, 4, 'partial'))).toThrow(/dxt5 encoding/);
-    expect(() => encodeBlp(pattern(4, 4), { encoding: 'dxt3' })).toThrow(/dxt3 encoding/);
   });
 
   it('reads BLP1 JPEG headers', () => {
