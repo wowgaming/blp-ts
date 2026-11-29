@@ -33,3 +33,9 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
+
+## stb_dxt
+
+The endpoint search and DXT5 alpha indexing in `src/dxt-encode.ts` follow stb_dxt by Fabian
+"ryg" Giesen, https://github.com/nothings/stb, which is available under the public domain
+(Unlicense) or the MIT license. This package uses it under the public domain option.
