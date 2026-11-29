@@ -39,7 +39,7 @@ for (let i = 0; i < transparent.data.length; i += 4) {
 }
 writeFileSync(join(dir, 'azerothcore-logo-alpha.png'), encodePng(transparent));
 
-const samples: [string, RgbaImage, EncodeOptions & { version?: 1 | 2 }][] = [
+const samples: [string, RgbaImage, EncodeOptions][] = [
   ['blp2-palette', opaque, { encoding: 'palette' }],
   ['blp2-palette-alpha', transparent, { encoding: 'palette' }],
   ['blp2-dxt1', opaque, { encoding: 'dxt1' }],
@@ -52,15 +52,26 @@ const samples: [string, RgbaImage, EncodeOptions & { version?: 1 | 2 }][] = [
   ['blp1-jpeg-alpha', transparent, { version: 1, encoding: 'jpeg' }],
 ];
 for (const [name, image, options] of samples) {
-  const blp = encodeBlp(image, options);
+  // BLP0 keeps every mip level in an external .b00, .b01… file next to the .blp.
+  let blp: Uint8Array;
+  let externalMips: Uint8Array[] | undefined;
+  if (options.version === 0) {
+    ({ blp, externalMips } = encodeBlp(image, { ...options, version: 0 }));
+    externalMips.forEach((mip, level) =>
+      writeFileSync(join(dir, `${name}.b${String(level).padStart(2, '0')}`), mip),
+    );
+  } else {
+    blp = encodeBlp(image, { ...options, version: options.version ?? 2 });
+  }
   writeFileSync(join(dir, `${name}.blp`), blp);
-  const decoded = decodeBlp(blp);
+  const decoded = decodeBlp(blp, externalMips ? { externalMips } : {});
   writeFileSync(join(dir, `${name}.png`), encodePng(decoded.mipmaps[0]!));
+  const bytes = blp.length + (externalMips ?? []).reduce((sum, mip) => sum + mip.length, 0);
   console.log(
     `${name}.blp`,
     decoded.encoding,
     `alpha ${decoded.alphaBits}`,
     `${decoded.mipCount} mips`,
-    `${blp.length} bytes`,
+    `${bytes} bytes`,
   );
 }
