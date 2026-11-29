@@ -50,5 +50,5 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 20
-      - run: node scripts/smoke-test.mjs blp-ts-*.tgz
+      - run: node scripts/smoke-test.mjs helias-blp-ts-*.tgz
         shell: bash

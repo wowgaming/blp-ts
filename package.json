@@ -1,5 +1,5 @@
 {
-  "name": "blp-ts",
+  "name": "@helias/blp-ts",
   "version": "0.1.0",
   "description": "Read and write Blizzard BLP textures (BLP0, BLP1, BLP2) in pure TypeScript, with PNG and JPEG conversion. Works in Node and browsers.",
   "keywords": [
