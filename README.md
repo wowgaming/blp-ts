@@ -17,7 +17,7 @@ from PNG and JPEG.
 ## Install
 
 ```sh
-npm install @helias/blp-ts
+npm install @helias32/blp-ts
 ```
 
 ## Usage
@@ -25,7 +25,7 @@ npm install @helias/blp-ts
 ### BLP to PNG
 
 ```ts
-import { blpToPng, readBlpInfo } from '@helias/blp-ts';
+import { blpToPng, readBlpInfo } from '@helias32/blp-ts';
 
 const info = readBlpInfo(blpBytes); // header only, cheap
 // { version: 2, encoding: 'dxt5', alphaBits: 8, width: 256, height: 256, mipCount: 9 }
@@ -37,7 +37,7 @@ const smallPng = blpToPng(blpBytes, { mipLevel: 2 }); // or any mip level
 ### PNG or JPEG to BLP
 
 ```ts
-import { imageToBlp, isPowerOfTwo, decodePng } from '@helias/blp-ts';
+import { imageToBlp, isPowerOfTwo, decodePng } from '@helias32/blp-ts';
 
 // Defaults: BLP2, DXT5 when the image has alpha and DXT1 when it is opaque, full mip chain.
 const blp = imageToBlp(pngBytes, 'image/png');
@@ -52,7 +52,7 @@ if (!isPowerOfTwo(width, height)) console.warn('The game expects power-of-two te
 ### Working with pixels
 
 ```ts
-import { decodeBlp, encodeBlp } from '@helias/blp-ts';
+import { decodeBlp, encodeBlp } from '@helias32/blp-ts';
 
 const image = decodeBlp(blpBytes); // every mip level, as RGBA
 const { width, height, data } = image.mipmaps[0]; // data: Uint8Array, 4 bytes per pixel
@@ -68,7 +68,7 @@ const blp = encodeBlp(
 ```ts
 import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { blpToPng } from '@helias/blp-ts';
+import { blpToPng } from '@helias32/blp-ts';
 
 const dir = 'Interface/Icons';
 for (const name of await readdir(dir)) {
@@ -83,7 +83,7 @@ A Node `Buffer` is a `Uint8Array`, so it can be passed directly.
 ### In the browser
 
 ```ts
-import { blpToPng } from '@helias/blp-ts';
+import { blpToPng } from '@helias32/blp-ts';
 
 const file = input.files[0];
 const png = blpToPng(new Uint8Array(await file.arrayBuffer()));

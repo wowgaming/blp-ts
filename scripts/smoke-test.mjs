@@ -36,18 +36,18 @@ try {
   `;
   writeFileSync(
     join(dir, 'esm.mjs'),
-    `import * as lib from '@helias/blp-ts';\nconst FORMAT = 'esm';\n${check}`,
+    `import * as lib from '@helias32/blp-ts';\nconst FORMAT = 'esm';\n${check}`,
   );
   writeFileSync(
     join(dir, 'cjs.cjs'),
-    `const lib = require('@helias/blp-ts');\nconst FORMAT = 'cjs';\n${check}`,
+    `const lib = require('@helias32/blp-ts');\nconst FORMAT = 'cjs';\n${check}`,
   );
   for (const file of ['esm.mjs', 'cjs.cjs']) {
     process.stdout.write(execFileSync(process.execPath, [file], { cwd: dir }).toString());
   }
   console.log(
     'packed files:',
-    readdirSync(join(dir, 'node_modules', '@helias', 'blp-ts', 'dist')).join(', '),
+    readdirSync(join(dir, 'node_modules', '@helias32', 'blp-ts', 'dist')).join(', '),
   );
 } finally {
   rmSync(dir, { recursive: true, force: true });
